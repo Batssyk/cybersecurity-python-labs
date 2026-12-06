@@ -1,0 +1,109 @@
+{
+    "log_file": "labs\\lab02\\data\\data_v01\\access.log",
+    "processed_entries": 68,
+    "malformed_lines": 0,
+    "time_range": {
+        "start": "2026-09-27 08:00:00",
+        "end": "2026-09-27 19:06:00"
+    },
+    "min_status": 400,
+    "top_error_ips": [
+        {
+            "ip": "203.0.113.99",
+            "error_count": 18,
+            "statuses": {
+                "400": 4,
+                "401": 2,
+                "403": 2,
+                "404": 9,
+                "500": 1
+            }
+        },
+        {
+            "ip": "192.0.2.11",
+            "error_count": 7,
+            "statuses": {
+                "400": 2,
+                "401": 3,
+                "404": 1,
+                "500": 1
+            }
+        },
+        {
+            "ip": "192.0.2.10",
+            "error_count": 4,
+            "statuses": {
+                "400": 1,
+                "403": 1,
+                "500": 2
+            }
+        },
+        {
+            "ip": "203.0.113.45",
+            "error_count": 3,
+            "statuses": {
+                "400": 1,
+                "403": 1,
+                "404": 1
+            }
+        },
+        {
+            "ip": "198.51.100.23",
+            "error_count": 3,
+            "statuses": {
+                "403": 2,
+                "404": 1
+            }
+        }
+    ],
+    "detected_attacks": [
+        {
+            "type": "SQLi",
+            "ip": "203.0.113.99",
+            "timestamp": "2026-09-27 18:30:00",
+            "method": "GET",
+            "uri": "/login?user=admin' OR '1'='1",
+            "status": 401
+        },
+        {
+            "type": "SQLi",
+            "ip": "203.0.113.99",
+            "timestamp": "2026-09-27 18:32:00",
+            "method": "GET",
+            "uri": "/search?q=1%27%20OR%201%3D1--",
+            "status": 403
+        },
+        {
+            "type": "Directory Traversal",
+            "ip": "203.0.113.99",
+            "timestamp": "2026-09-27 18:34:00",
+            "method": "GET",
+            "uri": "/../../etc/passwd",
+            "status": 404
+        },
+        {
+            "type": "Directory Traversal",
+            "ip": "203.0.113.99",
+            "timestamp": "2026-09-27 18:36:00",
+            "method": "GET",
+            "uri": "/download?file=../../../etc/shadow",
+            "status": 400
+        },
+        {
+            "type": "XSS",
+            "ip": "203.0.113.99",
+            "timestamp": "2026-09-27 18:38:00",
+            "method": "GET",
+            "uri": "/search?q=<script>alert(1)</script>",
+            "status": 403
+        },
+        {
+            "type": "XSS",
+            "ip": "203.0.113.99",
+            "timestamp": "2026-09-27 18:40:00",
+            "method": "GET",
+            "uri": "/comment?text=%3Cscript%3Ealert(1)%3C/script%3E",
+            "status": 500
+        }
+    ]
+}
